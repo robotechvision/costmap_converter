@@ -65,6 +65,9 @@ public:
 
   //! Create shared instance of the blob detector with given parameters
   static cv::Ptr<BlobDetector> create(const BlobDetector::Params& params);
+  
+  virtual void setParams(const SimpleBlobDetector::Params& params ) { params_ = params; }
+  virtual SimpleBlobDetector::Params getParams() const { return params_; }
 
   /**
    * @brief Detects keypoints in an image and extracts contours
